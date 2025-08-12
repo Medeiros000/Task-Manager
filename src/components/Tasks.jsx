@@ -1,24 +1,40 @@
 import { ChevronRight, Check, TrashIcon } from "lucide-react";
+import { useNavigate } from "react-router";
+import Button from "./Button";
 
 function Tasks({ tasks, onTaskClick, onTaskDelete }) {
-	console.log(tasks);
+	const navigate = useNavigate();
+
+	function onDetailsClick(task) {
+		const queryParams = new URLSearchParams({
+			id: task.id,
+			title: task.title,
+			description: task.description,
+		});
+		navigate(`/task?${queryParams.toString()}`);
+	}
+
 	return (
 		<ul className="space-y-4 p-6 bg-slate-200 rounded-md shadow">
 			{tasks.map((task) => (
 				<li key={task.id} className="flex gap-2">
-					<button
+					<Button
 						onClick={() => onTaskClick(task.id)}
-						className="bg-slate-400 text-white p-2 rounded-md w-full text-left flex"
+						class="text-left flex w-full"
 					>
 						{task.title}
 						{task.isCompleted ? <Check /> : ""}
-					</button>
-					<button className="bg-slate-400 text-white p-2 rounded-md">
+					</Button>
+					<Button
+						onClick={() => onDetailsClick(task)}
+					>
 						<ChevronRight />
-					</button>
-					<button onClick={() => onTaskDelete(task.id)} className="bg-slate-400 text-white p-2 rounded-md">
+					</Button>
+					<Button
+						onClick={() => onTaskDelete(task.id)}
+					>
 						<TrashIcon />
-					</button>
+					</Button>
 					{/* <p>{task.description}</p> */}
 				</li>
 			))}
