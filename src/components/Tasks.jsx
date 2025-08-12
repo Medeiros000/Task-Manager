@@ -18,21 +18,14 @@ function Tasks({ tasks, onTaskClick, onTaskDelete }) {
 		<ul className="space-y-4 p-6 bg-slate-200 rounded-md shadow">
 			{tasks.map((task) => (
 				<li key={task.id} className="flex gap-2">
-					<Button
-						onClick={() => onTaskClick(task.id)}
-						class="text-left flex w-full"
-					>
+					<Button onClick={() => onTaskClick(task.id)} class="text-left flex w-full">
 						{task.title}
-						{task.isCompleted ? <Check /> : ""}
+						{task.isCompleted && <Check />}
 					</Button>
-					<Button
-						onClick={() => onDetailsClick(task)}
-					>
+					<Button onClick={() => onDetailsClick(task)}>
 						<ChevronRight />
 					</Button>
-					<Button
-						onClick={() => onTaskDelete(task.id)}
-					>
+					<Button onClick={() => onTaskDelete(task.id)}>
 						<TrashIcon />
 					</Button>
 					{/* <p>{task.description}</p> */}
